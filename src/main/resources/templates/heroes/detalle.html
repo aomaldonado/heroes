@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Detalle de ' + ${heroe.alias}">Detalle del Héroe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" th:href="@{/heroes}">Liga de Héroes Andinos</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" th:href="@{/superpoderes}">Superpoderes</a>
+            <a class="nav-link active" th:href="@{/heroes}">Héroes</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container" style="max-width: 700px;">
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h3 class="mb-0" th:text="${heroe.alias}">Alias</h3>
+        </div>
+        <div class="card-body bg-white">
+            <p class="mb-3">
+                <strong>Ciudad:</strong> <span th:text="${heroe.ciudad}">Ciudad</span>
+            </p>
+
+            <h5 class="mb-2">Superpoderes</h5>
+            <p th:if="${heroe.superpoderes.isEmpty()}" class="text-muted fst-italic">
+                Aún está entrenando
+            </p>
+            <ul th:unless="${heroe.superpoderes.isEmpty()}" class="list-group mb-4">
+                <li th:each="poder : ${heroe.superpoderes}"
+                    class="list-group-item d-flex justify-content-between align-items-center">
+                    <span th:text="${poder.nombre}"></span>
+                    <span class="badge bg-primary rounded-pill" th:text="'Nivel ' + ${poder.nivel}"></span>
+                </li>
+            </ul>
+
+            <div class="d-flex gap-2 mt-3">
+                <a th:href="@{/heroes}" class="btn btn-secondary btn-sm">Volver a la lista</a>
+                <a th:href="@{/heroes/editar/{id}(id=${heroe.id})}" class="btn btn-warning btn-sm">Editar héroe</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

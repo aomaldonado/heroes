@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superpoderes - Liga de Héroes Andinos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" th:href="@{/heroes}">Liga de Héroes Andinos</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link active" th:href="@{/superpoderes}">Superpoderes</a>
+            <a class="nav-link" th:href="@{/heroes}">Héroes</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <h2 class="mb-3">Superpoderes</h2>
+    <a th:href="@{/superpoderes/nuevo}" class="btn btn-primary btn-sm mb-3">+ Nuevo superpoder</a>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover bg-white align-middle">
+            <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Nivel</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="sp : ${superpoderes}">
+                <td th:text="${sp.id}"></td>
+                <td th:text="${sp.nombre}"></td>
+                <td th:text="${sp.nivel}"></td>
+                <td>
+                    <a th:href="@{/superpoderes/editar/{id}(id=${sp.id})}" class="btn btn-warning btn-sm">Editar</a>
+                    <a th:href="@{/superpoderes/eliminar/{id}(id=${sp.id})}" class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Deseas eliminar este superpoder?');">Eliminar</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
